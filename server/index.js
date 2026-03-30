@@ -140,7 +140,11 @@ async function initSystemSettings() {
 }
 initSystemSettings();
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.VITE_FRONTEND_URL || '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Provider']
+}));
 app.use(express.json());
 app.use('/public', express.static(PUBLIC_DIR));
 
@@ -1130,16 +1134,20 @@ app.use((req, res) => {
 /* ============================================
    Start Server
    ============================================ */
-const server = app.listen(PORT, () => {
-  console.log(`\n🚀 TopUpGG API Server running on http://localhost:${PORT}`); 
-  console.log(`   Connected to Database: ${process.env.DB_NAME}`);
-});
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  const server = app.listen(PORT, () => {
+    console.log(`\n🚀 TopUpGG API Server running on http://localhost:${PORT}`); 
+    console.log(`   Connected to Database: ${process.env.DB_NAME}`);
+  });
 
-// Handle errors
-server.on('error', (err) => {
-  console.error('Server error:', err);
-  process.exit(1);
-});
+  // Handle errors
+  server.on('error', (err) => {
+    console.error('Server error:', err);
+    process.exit(1);
+  });
+}
+
+export default app;
 
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);

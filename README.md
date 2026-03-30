@@ -2,29 +2,6 @@
 
 React + Vite frontend with a Node.js backend for game top-up flows.
 
-## Environment Setup
-
-1. Create your environment file from the template:
-
-```bash
-cp .env.example .env
-```
-
-2. Fill in database and JWT values in `.env`.
-
-3. Set frontend API base only when needed:
-
-- For `npm run dev`, `VITE_API_BASE` can be empty because Vite proxy uses `/api`.
-- For hosting outside Vite dev proxy (for example Apache/Laragon static hosting), set `VITE_API_BASE=http://127.0.0.1:3001/api`.
-- For production, set `VITE_API_BASE=https://your-backend-domain/api`.
-
-4. Restart the app after changing environment variables.
-
-Important:
-
-- Do not paste JSON text into environment variable keys.
-- Never commit real secrets. Keep `.env` private and rotate leaked credentials.
-
 ## Run Locally
 
 1. Install dependencies:
